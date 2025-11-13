@@ -1,0 +1,56 @@
+{% extends "base.html" %}
+
+{% block page_title %}
+    <div class="mb-4">
+        <h1 class="text-2xl font-semibold">{{ post.title }}</h1>
+    </div>
+{% endblock page_title %}
+
+{% block page_content %}
+    {% if post.cover %}
+      <img src="{{ post.cover.url }}" alt="{{ post.title }}" class="mb-6 rounded-lg shadow-sm">
+    {% endif %}
+
+    <div class="text-sm text-slate-500 dark:text-slate-400 mb-6 flex flex-wrap items-center gap-2">
+        <span>{{ post.created_at.date }}</span>
+        <span class="opacity-50">•</span>
+        <span>Categories:</span>
+        <span class="flex flex-wrap gap-1">
+            {% for category in post.categories.all %}
+                <a href="{% url 'blog_category' category.name %}" class="badge">{{ category.name }}</a>
+            {% endfor %}
+        </span>
+    </div>
+
+    <article class="prose prose-slate dark:prose-invert max-w-none">
+        {{ post.body_html|safe }}
+    </article>
+
+    <section class="mt-10">
+        <h3 class="text-lg font-semibold mb-3">Leave a comment</h3>
+        <form method="post" class="space-y-3">
+            {% csrf_token %}
+            <div>
+                {{ form.author }}
+            </div>
+            <div>
+                {{ form.body }}
+            </div>
+            <button type="submit" class="btn btn-primary">Submit</button>
+        </form>
+    </section>
+
+    <section class="mt-10">
+        <h3 class="text-lg font-semibold mb-3">Comments</h3>
+        <div class="space-y-4">
+            {% for comment in comments %}
+            <div class="rounded-xl border border-slate-200 dark:border-slate-800 p-4">
+                <p class="text-xs text-slate-500 dark:text-slate-400 mb-1">On {{ comment.created_on.date }} <b class="text-slate-700 dark:text-slate-200">{{ comment.author }}</b> wrote:</p>
+                <div class="text-sm">{{ comment.body | linebreaks }}</div>
+            </div>
+            {% empty %}
+            <p class="text-sm text-slate-500">No comments yet. Be the first!</p>
+            {% endfor %}
+        </div>
+    </section>
+{% endblock page_content %}

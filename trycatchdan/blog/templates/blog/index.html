@@ -1,0 +1,38 @@
+{% extends "base.html" %}
+
+{% block page_title %}
+    <div class="mb-6">
+        <h1 class="text-2xl font-semibold tracking-tight">Catch's</h1>
+        <p class="text-sm text-slate-500 dark:text-slate-400">Últimas publicações...</p>
+    </div>
+{% endblock page_title %}
+
+{% block page_content %}
+    {% block posts %}
+        <div class="grid gap-6 sm:grid-cols-2 lg:grid-cols-3">
+            {% for post in posts %}
+            <article class="bg-white/70 dark:bg-slate-800/70 backdrop-blur rounded-xl shadow hover:shadow-lg transition p-6">
+                <header class="mb-3">
+                    <h2 class="text-lg font-semibold leading-snug">
+                        <a href="{% url 'blog_detail' post.pk %}" class="hover:underline decoration-2 underline-offset-2">{{ post.title }}</a>
+                    </h2>
+                    <div class="mt-2 text-xs text-slate-500 dark:text-slate-400 flex flex-wrap items-center gap-2">
+                        <span>{{ post.created_at.date }}</span>
+                        <span class="opacity-50">•</span>
+                        <span>Categories:</span>
+                        <span class="flex flex-wrap gap-1">
+                            {% for category in post.categories.all %}
+                                <a href="{% url 'blog_category' category.name %}" class="badge">{{ category.name }}</a>
+                            {% endfor %}
+                        </span>
+                    </div>
+                </header>
+                <p class="text-sm text-slate-700 dark:text-slate-200 line-clamp-5">{{ post.body_md|slice:":400" }}...</p>
+                <div class="mt-4">
+                    <a href="{% url 'blog_detail' post.pk %}" class="btn btn-primary">Ler mais</a>
+                </div>
+            </article>
+            {% endfor %}
+        </div>
+    {% endblock posts %}
+{% endblock page_content %}
