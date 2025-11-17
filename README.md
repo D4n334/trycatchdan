@@ -1,10 +1,7 @@
 # Django Blog
 
-Pequeno projeto de blog em Django com posts em Markdown, categorias, comentários ...
-## Requisitos
-
-- Python 3.13+
-- Virtualenv (recomendado)
+Pequeno projeto de blog em Django com posts em Markdown, categorias, comentários,
+Ainda trabalhando para que seja publicado.
 
 ## Estrutura principal
 
